@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EntryCard from "../components/EntryCard.astro";
+import { site } from "../data/site";
+import { projects } from "../data/projects";
+import { homelab } from "../data/homelab";
+import { music } from "../data/music";
+---
+
+<BaseLayout title={`${site.name} — Portfolio`}>
+  <header class="hero">
+    <h1>{site.name}</h1>
+    <p>{site.tagline}</p>
+
+    <nav class="nav">
+      <a href="#projects">Projects</a>
+      <a href="#homelab">Homelab</a>
+      <a href="#music">Music</a>
+      <span class="divider">|</span>
+      {site.links.map((link) => (
+        <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+      ))}
+    </nav>
+  </header>
+
+  <main>
+    <section id="projects">
+      <h2>Programming Projects</h2>
+      <p class="section-desc">self-hosted full-stack apps, tools, and experiments</p>
+      <div class="grid">
+        {projects.map((entry) => <EntryCard {...entry} />)}
+      </div>
+    </section>
+
+    <section id="homelab">
+      <h2>Homelab</h2>
+      <p class="section-desc">Self-hosted infrastructure, storage, over Tailscale or LAN</p>
+      <div class="grid">
+        {homelab.map((entry) => <EntryCard {...entry} />)}
+      </div>
+    </section>
+
+    <section id="music">
+      <h2>Music</h2>
+      <p class="section-desc">Musical ideas explored using Ableton Live 12 Suite</p>
+      <div class="grid">
+        {music.map((entry) => <EntryCard {...entry} />)}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 2rem 0 3rem;
+    border-bottom: 1px solid #27272a;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .hero p {
+    margin: 0 0 1.25rem;
+    color: #a1a1aa;
+    font-size: 1.05rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav a {
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+  }
+
+  .divider {
+    color: #3f3f46;
+  }
+
+  section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+</style>

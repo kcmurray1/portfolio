@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob("../../content/*/*.md", { eager: true });
+
+  return Object.entries(modules).map(([path, mod]: [string, any]) => {
+    const parts = path.split("/");
+    const section = parts[parts.length - 2]; // projects | homelab | music
+    const slug = parts[parts.length - 1].replace(/\.md$/, "");
+
+    return {
+      params: { section, slug },
+      props: {
+        frontmatter: mod.frontmatter,
+        Content: mod.Content,
+      },
+    };
+  });
+}
+
+const { frontmatter, Content } = Astro.props;
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.summary}>
+  <a class="back" href={`/#${frontmatter.pillar}`}>← Back to portfolio</a>
+
+  <article class="writeup">
+    <span class="badge">{frontmatter.pillar}</span>
+    <h1>{frontmatter.title}</h1>
+    <p class="summary">{frontmatter.summary}</p>
+    <hr />
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .back:hover {
+    text-decoration: underline;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #27272a;
+    color: #d4d4d8;
+  }
+
+  h1 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  }
+
+  .summary {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 1.05rem;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid #27272a;
+    margin: 1.75rem 0;
+  }
+
+  .prose :global(h2) {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .prose :global(p),
+  .prose :global(li) {
+    color: #d4d4d8;
+    line-height: 1.65;
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import VideoEmbed from "./VideoEmbed.astro";
+
+interface LinkItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  pillar: "projects" | "homelab" | "music";
+  title: string;
+  summary: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  youtubeId?: string;
+  links?: LinkItem[];
+}
+
+const {
+  pillar,
+  title,
+  summary,
+  image,
+  imageAlt = `${title} preview`,
+  youtubeId,
+  links = [],
+} = Astro.props;
+---
+
+<article class="card" data-pillar={pillar}>
+  {youtubeId ? (
+    <VideoEmbed id={youtubeId} title={title} />
+  ) : image ? (
+    <div class="media">
+      <Image src={image} alt={imageAlt} widths={[480, 960]} sizes="(max-width: 768px) 100vw, 480px" />
+    </div>
+  ) : null}
+
+  <div class="content">
+    <span class="badge">{pillar}</span>
+    <h3>{title}</h3>
+    <p>{summary}</p>
+
+    {links.length > 0 && (
+      <div class="links">
+        {links.map((link) => (
+          <a href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+          </a>
+        ))}
+      </div>
+    )}
+    
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #2a2a2e;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #141417;
+    color: #f4f4f5;
+  }
+
+  .media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    flex: 1;
+  }
+
+  .badge {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #27272a;
+    color: #d4d4d8;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+    color: #a1a1aa;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .links a {
+    font-size: 0.9rem;
+    color: #93c5fd;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>
