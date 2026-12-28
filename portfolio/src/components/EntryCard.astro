@@ -39,20 +39,29 @@ const {
   ) : null}
 
   <div class="content">
-    <span class="badge">{pillar}</span>
+    <!-- NOTE: redundant, might be useful if search filter is added -->
+    <!-- <span class="badge">{pillar}</span> -->
     <h3>{title}</h3>
     <p>{summary}</p>
 
     {links.length > 0 && (
       <div class="links">
-        {links.map((link) => (
-          <a href={link.href} target="_blank" rel="noreferrer">
-            {link.label}
-          </a>
-        ))}
+        {links.map((link) => {
+          // Open page in same tab for local pages, new tab for external site links
+          const isExternal = /^https?:\/\//.test(link.href);
+          return (
+            <a
+              href={link.href}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noreferrer" : undefined}
+            >
+              {link.label}
+            </a>
+          );
+        })}
       </div>
     )}
-    
+        
   </div>
 </article>
 

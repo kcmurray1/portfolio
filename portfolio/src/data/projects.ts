@@ -5,10 +5,14 @@ import type { PortfolioEntry } from "./entry";
 export const projects: PortfolioEntry[] = [
   {
     pillar: "projects",
-    title: "Sample App",
+    title: "Overwatch",
     summary: "Short description of what it does and the stack you used.",
     // image: previewImg,
     // youtubeId: "VIDEO_ID",
-    links: [{ label: "GitHub", href: "https://github.com/kcmurray1" }],
+    links: [
+      { label: "GitHub", href: "https://github.com/kcmurray1" },
+      { label: "Overview", href: "/projects/overwatch"}
+
+    ],
   },
 ];
