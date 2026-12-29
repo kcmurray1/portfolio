@@ -1,7 +1,7 @@
 import type { PortfolioEntry } from "./entry";
 // Later, import screenshots like:
 // import previewImg from "../assets/projects/my-app.png";
-// import projectPlannerImg from "../assets/project-planner.png";
+import projectPlannerImg from "../assets/projects/project-planner-task.png";
 
 export const projects: PortfolioEntry[] = [
   {
@@ -30,11 +30,12 @@ export const projects: PortfolioEntry[] = [
     pillar: "projects",
     title: "Project Planner",
     summary: "Asynchronous full-stack planning workspace built with React, TypeScript, MobX, FastAPI, and PostgreSQL.",
-    // image: projectPlannerImg,
-    // imageAlt: "Project Planner workspace preview",
+    image: projectPlannerImg,
+    imageAlt: "Project Planner workspace preview",
     links: [
-      { label: "Read write-up", href: "/projects/project-planner" },
       { label: "GitHub", href: "https://github.com/kcmurray1/projectplanner1" },
+      { label: "Overview", href: "/projects/project-planner" },
+      
     ],
   },
 ];

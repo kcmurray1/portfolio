@@ -1,3 +1,5 @@
+import type { ImageMetadata } from "astro";
+
 // src/data/entry.ts
 export type Pillar = "projects" | "homelab" | "music";
 
@@ -6,7 +8,8 @@ export interface PortfolioEntry {
   pillar: Pillar;
   title: string;
   summary: string;
-  imageKey?: string; // Maps to a static import in src/assets
+  image?: ImageMetadata;
+  imageAlt?: string;
   youtubeId?: string;
   audioSrc?: string;
   links: { label: string; href: string }[];
