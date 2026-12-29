@@ -8,5 +8,6 @@ export interface PortfolioEntry {
   summary: string;
   imageKey?: string; // Maps to a static import in src/assets
   youtubeId?: string;
+  audioSrc?: string;
   links: { label: string; href: string }[];
 }

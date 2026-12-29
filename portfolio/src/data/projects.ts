@@ -1,18 +1,40 @@
 import type { PortfolioEntry } from "./entry";
 // Later, import screenshots like:
 // import previewImg from "../assets/projects/my-app.png";
+// import projectPlannerImg from "../assets/project-planner.png";
 
 export const projects: PortfolioEntry[] = [
   {
     pillar: "projects",
     title: "Overwatch",
-    summary: "Short description of what it does and the stack you used.",
-    // image: previewImg,
-    // youtubeId: "VIDEO_ID",
+    summary: "Control plane for homelab to consolidate container management and LAN discovery",
     links: [
-      { label: "GitHub", href: "https://github.com/kcmurray1" },
+      { label: "GitHub", href: "https://github.com/kcmurray1/overwatch" },
       { label: "Overview", href: "/projects/overwatch"}
 
+    ],
+  },
+  {
+    slug: "fitness-app",
+    pillar: "projects",
+    title: "Fitness Timer App",
+    youtubeId: "digZoyn4dw4",
+    summary: "Flutter/Dart workout timer with nested intervals, dynamic sets, and persistent CRUD templates.",
+    links: [
+      { label: "GitHub", href: "https://github.com/kcmurray1/fitness_app" },
+      { label: "Overview", href: "/projects/fitness-app" },
+    ],
+  },
+  {
+    slug: "project-planner",
+    pillar: "projects",
+    title: "Project Planner",
+    summary: "Asynchronous full-stack planning workspace built with React, TypeScript, MobX, FastAPI, and PostgreSQL.",
+    // image: projectPlannerImg,
+    // imageAlt: "Project Planner workspace preview",
+    links: [
+      { label: "Read write-up", href: "/projects/project-planner" },
+      { label: "GitHub", href: "https://github.com/kcmurray1/projectplanner1" },
     ],
   },
 ];
