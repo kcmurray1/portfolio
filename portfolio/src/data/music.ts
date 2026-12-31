@@ -4,7 +4,7 @@ export const music: PortfolioEntry[] = [
   {
     slug: "",
     pillar: "music",
-    title: "Unkown",
+    title: "Unknown",
     youtubeId: "uKp08bYSkeA",
     summary: "First tune created after upgrading to Ableton Live 12 Suite from Ableton Live 11 Lite. Aimed for a whimsical/discovery sound to express the lifted 4 track lane restriction.",
     links: [],
