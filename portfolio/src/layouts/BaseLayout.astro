@@ -25,20 +25,39 @@ const { title, description = "Portfolio — programming, homelab, and music." } 
   :root {
     color-scheme: dark;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: #0b0b0e;
-    color: #f4f4f5;
+
+    /* Harmony warm palette */
+    --bg: #15100d;
+    --surface: #201815;
+    --border: #3f302a;
+    --red: #991b1b;
+    --accent: #d2b48c;
+    --accent-hover: #e3cbb5;
+    --text: #f5ebe0;
+    --text-muted: #c2b0a3;
+    --text-on-light: #2a1d16;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
 
-  html {
+  html,
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
     scroll-behavior: smooth;
   }
 
-  body {
-    margin: 0;
+  a {
+    color: var(--accent);
+  }
+
+  a:hover {
+    color: var(--accent-hover);
   }
 
   .container {
