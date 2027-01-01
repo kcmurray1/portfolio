@@ -5,6 +5,16 @@ import projectPlannerImg from "../assets/projects/project-planner-task.png";
 
 export const projects: PortfolioEntry[] = [
   {
+    slug: "harmony",
+    pillar: "projects",
+    title: "Harmony",
+    youtubeId: "lzY2Aj3eZ2E",
+    summary: "Chat platform to manage sessions with my agents called Helpers using a custom harness",
+    links: [
+      { label: "Overview", href: "/projects/harmony" },
+    ],
+  },
+  {
     pillar: "projects",
     title: "Overwatch",
     summary: "Control plane for homelab to consolidate container management and LAN discovery",
